@@ -4,7 +4,7 @@ ARG GID="9999"
 ARG BACKEND_IMAGE=ghcr.io/carneirofc/saveroom/backend
 ARG WEBFRONTEND_IMAGE=ghcr.io/carneirofc/saveroom/web-frontend
 ARG CADDY_VERSION=2.11.7
-ARG GO_VERSION=1.27.2
+ARG GO_VERSION=1.27.3
 # hadolint ignore=DL3006
 FROM ${BACKEND_IMAGE} AS backend_image
 # hadolint ignore=DL3006
@@ -24,7 +24,7 @@ FROM ${WEBFRONTEND_IMAGE} AS web_frontend_image
 # =============================================================================
 FROM golang:${GO_VERSION} AS caddy_image
 ARG CADDY_VERSION
-ARG CADDY_MODULE_UPGRADES="google.golang.org/grpc@v1.84.0 golang.org/x/net@v0.60.0"
+ARG CADDY_MODULE_UPGRADES="google.golang.org/grpc@v1.84.0 golang.org/x/net@v0.61.0"
 ENV CGO_ENABLED=0 \
     GOTOOLCHAIN=local
 WORKDIR /src/caddy
@@ -102,9 +102,9 @@ COPY --from=caddy_image /usr/bin/caddy /usr/bin/caddy
 # vulnerable copies of its own dependencies (tar, brace-expansion, ip-address),
 # which the release image CVE scan fails on. Raise NPM_VERSION when that scan
 # flags a package under /usr/local/lib/node_modules/npm.
-ENV NODE_VERSION=v24.21.0 \
-    NODE_SHA256_amd64=fd8e59d5a511510f6a298afb548f18c7d2b1be404d8b4a27d94fbe49f56cb2d6 \
-    NODE_SHA256_arm64=6ad1325edbdb5649c379b75a237147a666c95d4f9ae8d340fef2d1575d289ad2 \
+ENV NODE_VERSION=v24.22.1 \
+    NODE_SHA256_amd64=6c172a9ab6718f7b801fb5a7bd486af2ee5e32758086a04b84fcce2aa77095e6 \
+    NODE_SHA256_arm64=dbabf7a1cbf947e6059ffad2c27b80041db97dea1e553b62afdee7f13fca336e \
     NPM_VERSION=12.2.1 \
     YARN_VERSION=1.22.22
 

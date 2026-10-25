@@ -1,4 +1,4 @@
-FROM eclipse-temurin:17-jdk
+FROM eclipse-temurin:25-jdk
 
 ARG UID
 ENV UID=${UID:-1000}
@@ -18,6 +18,5 @@ WORKDIR /workspace
 ENV ANTLR_VERSION=4.9
 ENV CLASSPATH=.:/workspace/antlr-${ANTLR_VERSION}-complete.jar:$CLASSPATH
 
-RUN curl -O https://www.antlr.org/download/antlr-${ANTLR_VERSION}-complete.jar \
-    && mv antlr-${ANTLR_VERSION}-complete.jar antlr.jar \
-    && chmod +x antlr.jar
+# ADD rather than curl: the temurin 25 images no longer ship curl.
+ADD --chmod=755 https://www.antlr.org/download/antlr-${ANTLR_VERSION}-complete.jar /workspace/antlr.jar

@@ -46,9 +46,9 @@ ARG TARGETARCH
 # Keep NODE_VERSION, the SHA256s, NPM_VERSION and YARN_VERSION in sync with
 # deploy/all-in-one/Dockerfile. npm is pinned because the release bundled with
 # Node can carry vulnerable copies of its own dependencies (see deploy/AGENTS.md).
-ENV NODE_VERSION=v24.21.0 \
-    NODE_SHA256_amd64=fd8e59d5a511510f6a298afb548f18c7d2b1be404d8b4a27d94fbe49f56cb2d6 \
-    NODE_SHA256_arm64=6ad1325edbdb5649c379b75a237147a666c95d4f9ae8d340fef2d1575d289ad2 \
+ENV NODE_VERSION=v24.22.1 \
+    NODE_SHA256_amd64=6c172a9ab6718f7b801fb5a7bd486af2ee5e32758086a04b84fcce2aa77095e6 \
+    NODE_SHA256_arm64=dbabf7a1cbf947e6059ffad2c27b80041db97dea1e553b62afdee7f13fca336e \
     NPM_VERSION=12.2.1 \
     YARN_VERSION=1.22.22
 
