@@ -32,6 +32,9 @@ describe('audit log admin table', () => {
     // not what these tests are about.
     window.URL.createObjectURL = vi.fn(() => 'blob:audit-log')
     window.URL.revokeObjectURL = vi.fn()
+    // happy-dom follows the link instead of downloading, leaving the window on
+    // the `blob:` URL that Nuxt's router prefetch can't resolve paths against.
+    vi.spyOn(HTMLAnchorElement.prototype, 'click').mockImplementation(() => {})
   })
 
   afterEach(() => {
