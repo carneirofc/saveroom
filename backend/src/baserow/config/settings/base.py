@@ -407,6 +407,9 @@ REST_FRAMEWORK = {
     ),
     "DEFAULT_RENDERER_CLASSES": ("baserow.api.renderers.BaserowJSONRenderer",),
     "DEFAULT_SCHEMA_CLASS": "baserow.api.openapi.AutoSchema",
+    # DRF 3.18 reports `many=True` errors as index-keyed dicts; the API error
+    # shape (and the frontend) expects the pre-3.18 list format.
+    "LIST_SERIALIZER_ERRORS_AS_DICT": False,
 }
 
 # Throttling / rate-limiting — see docs/installation/configuration.md
