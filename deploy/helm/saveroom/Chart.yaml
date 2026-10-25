@@ -16,7 +16,7 @@ keywords:
   - database
   - openshift
   - eks
-version: 0.10.0
+version: 0.10.1
 # Tracks the application version shipped by this fork's images.
 appVersion: "0.15.0"
 home: https://github.com/carneirofc/baserow
@@ -28,19 +28,17 @@ maintainers:
 
 annotations:
   artifacthub.io/changes: |
-    - kind: fixed
+    - kind: changed
       description: >-
-        Added a celery-export Deployment (replicaCount.celeryExport,
-        resources.celeryExport) consuming the export queue. Without it jobs,
-        exports, backups, webhooks, search indexing and notification emails
-        stayed pending.
+        Bumped the Bitnami subcharts to postgresql 18.12.15 (PostgreSQL 18.6)
+        and redis 28.3.9 (Redis 8.10.2).
 
 dependencies:
   - name: postgresql
-    version: "~18.12.0"
+    version: "~18.12.15"
     repository: https://charts.bitnami.com/bitnami
     condition: postgresql.enabled
   - name: redis
-    version: "~28.3.0"
+    version: "~28.3.9"
     repository: https://charts.bitnami.com/bitnami
     condition: redis.enabled
