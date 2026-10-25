@@ -1,0 +1,9 @@
+{
+    "type": "refactor",
+    "message": "Refreshed every dependency and image: Django 5.2.18, Django REST framework 3.18 (fixes three high-severity CVEs), Nuxt 4.6, Node 24.22.1, Go 1.27.3, Trivy 0.76.1, and the PostgreSQL and Redis Helm subcharts (chart 0.10.1).",
+    "issue_origin": "github",
+    "issue_number": null,
+    "domain": "core",
+    "bullet_points": [],
+    "created_at": "2026-10-25"
+}

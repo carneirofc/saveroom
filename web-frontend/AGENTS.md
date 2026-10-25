@@ -15,6 +15,7 @@ No nested lists in this file: prettier indents them differently in CI (no `.edit
 ### General
 
 - yarn manages packages; Node is pinned by `.nvmrc`.
+- `antlr4` stays on 4.9.3, the version the checked-in formula parsers were generated with (backend `antlr4-python3-runtime` matches).
 - Extend through module registries, not hardcoding. Keep in sync with the backend API (serializers, error codes, URLs).
 - Every backend permission manager returning data from `get_permissions_object` needs a frontend `permissionManager` of the same type (`modules/core/permissionManagerTypes.js`); unknown types are silently skipped.
 - The `prod` image ships only `.output`, never `node_modules` (keeps Go-built esbuild out of the scanned image).

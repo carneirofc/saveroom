@@ -21,6 +21,7 @@ Everything under `backend/`.
 - New behavior registers into a registry (`baserow.core.registry`); don't hardcode types.
 - Every schema change needs a forward-compatible migration. Never remove a `Params` field of a registered action type (stored params must still deserialize; e.g. `CreateUserActionType.Params.with_invitation_token`).
 - Tests reuse fixtures from `test_utils/fixtures/`.
+- `REST_FRAMEWORK["LIST_SERIALIZER_ERRORS_AS_DICT"]` stays `False`: `many=True` validation errors keep the list shape the API and frontend expect.
 - `core/sso/oidc/config.py`, `core/roles/config.py` and `core/data_destinations/config.py` are imported while settings evaluate: stdlib + `django.core.exceptions` only.
 
 ### Auth, SSO and membership
