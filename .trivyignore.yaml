@@ -44,3 +44,8 @@ vulnerabilities:
   - id: CVE-2026-115778
     statement: "Fixed only in the twisted 26.10.0rc1 pre-release. Twisted is pulled in solely by daphne (channels[daphne]), which uses twisted.internet/twisted.web; the affected XML stream (twisted.words.xish), IRC (twisted.words) and Telnet (twisted.conch) protocols are never imported by the backend. No path filter: it also covers the venv in the backend and all-in-one images. Drop once a final twisted >= 26.10.0 is released and locked."
     expired_at: 2026-12-31
+  - id: CVE-2026-109869
+    paths:
+      - "usr/local/lib/node_modules/npm/node_modules/undici/package.json"
+    statement: "undici 6.29.0 is bundled inside npm 12.2.1 (the latest npm), pulled in only by npm's node-gyp to download Node headers when an operator builds a native addon during a plugin install in the all-in-one image; nothing in the image serves traffic through it, and the DoS only crashes that one-off client process. No npm release ships undici >= 6.29.1 yet; raise NPM_VERSION and drop this once one does."
+    expired_at: 2026-12-31
