@@ -2647,9 +2647,9 @@ Please check that your docker is up to date by running <code>docker -v</code>.</
 </blockquote>
 <p>Saveroom consists of a number of services, two of which are built and provided as 
 separate standalone images by us:
-* <code>ghcr.io/carneirofc/baserow/backend:0.6.0</code> which by default starts the Gunicorn Django backend server 
+* <code>ghcr.io/carneirofc/saveroom/backend:latest</code> which by default starts the Gunicorn Django backend server 
   for Saveroom but is also used to start the celery workers and celery beat services.
-* <code>ghcr.io/carneirofc/baserow/web-frontend:0.6.0</code> which is a Nuxt server providing Server Side rendering 
+* <code>ghcr.io/carneirofc/saveroom/web-frontend:latest</code> which is a Nuxt server providing Server Side rendering 
   for the website.</p>
 <p>If you want to use your own container orchestration software like Kubernetes then these
 images let you run and scale these different parts of Saveroom independently. </p>
@@ -2660,11 +2660,11 @@ in the root of our repository. </p>
 <p>These are all the services you need to set up to run a Saveroom using the standalone 
 images:</p>
 <ul>
-<li><code>ghcr.io/carneirofc/baserow/backend:0.6.0</code> (default command is <code>gunicorn</code>)</li>
-<li><code>ghcr.io/carneirofc/baserow/backend:0.6.0</code> with command <code>celery-worker</code></li>
-<li><code>ghcr.io/carneirofc/baserow/backend:0.6.0</code> with command <code>celery-exportworker</code></li>
-<li><code>ghcr.io/carneirofc/baserow/backend:0.6.0</code> with command <code>celery-beat</code></li>
-<li><code>ghcr.io/carneirofc/baserow/web-frontend:0.6.0</code> (default command is <code>nuxt-prod</code>)</li>
+<li><code>ghcr.io/carneirofc/saveroom/backend:latest</code> (default command is <code>gunicorn</code>)</li>
+<li><code>ghcr.io/carneirofc/saveroom/backend:latest</code> with command <code>celery-worker</code></li>
+<li><code>ghcr.io/carneirofc/saveroom/backend:latest</code> with command <code>celery-exportworker</code></li>
+<li><code>ghcr.io/carneirofc/saveroom/backend:latest</code> with command <code>celery-beat</code></li>
+<li><code>ghcr.io/carneirofc/saveroom/web-frontend:latest</code> (default command is <code>nuxt-prod</code>)</li>
 <li>A postgres database </li>
 <li>A redis server</li>
 </ul>

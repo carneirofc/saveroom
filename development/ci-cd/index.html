@@ -1754,9 +1754,9 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#cutting-a-release" class="md-nav__link">
+  <a href="#shipping-a-change" class="md-nav__link">
     <span class="md-ellipsis">
-      Cutting a release
+      Shipping a change
     </span>
   </a>
   
@@ -2632,9 +2632,9 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#cutting-a-release" class="md-nav__link">
+  <a href="#shipping-a-change" class="md-nav__link">
     <span class="md-ellipsis">
-      Cutting a release
+      Shipping a change
     </span>
   </a>
   
@@ -2694,7 +2694,7 @@ building and shipping code, both defined in <code>.github/workflows/</code>:</p>
 <tr>
 <td>Build &amp; Publish All-in-One Image</td>
 <td><code>build-publish-image.yml</code></td>
-<td><code>v*</code> tags</td>
+<td>pushes to <code>master</code>, manual dispatch</td>
 <td>Build and publish the release container</td>
 </tr>
 </tbody>
@@ -2721,8 +2721,9 @@ PR does not run the backend tests, etc.). The jobs are:</p>
 B.V.'s own registry and SaaS pipeline; they have been removed from this fork. Release
 publishing is handled entirely by the workflow below.</p>
 <h2 id="build-publish-all-in-one-image-build-publish-imageyml">Build &amp; Publish All-in-One Image (<code>build-publish-image.yml</code>)<a class="headerlink" href="#build-publish-all-in-one-image-build-publish-imageyml" title="Permanent link">&para;</a></h2>
-<p>This is how the fork ships a container. On any <code>v*</code> tag it builds, in one <code>linux/amd64</code>
-job, using only the built-in <code>GITHUB_TOKEN</code> (no external secrets):</p>
+<p>This is how the fork ships a container. On every push to <code>master</code> (and on manual
+dispatch) it builds, in one <code>linux/amd64</code> job, using only the built-in <code>GITHUB_TOKEN</code>
+(no external secrets):</p>
 <ol>
 <li>the backend image from <code>backend/Dockerfile</code> (<code>prod</code> target),</li>
 <li>the web-frontend image from <code>web-frontend/Dockerfile</code> (<code>prod</code> target),</li>
@@ -2733,36 +2734,28 @@ job, using only the built-in <code>GITHUB_TOKEN</code> (no external secrets):</p
 image contains the fork's changes.</p>
 <p>The results are pushed to this repo's GitHub Container Registry as
 <code>ghcr.io/&lt;owner&gt;/&lt;repo&gt;/{baserow,backend,web-frontend,caddy}</code>, tagged by
-<code>docker/metadata-action</code> with the full version, <code>major.minor</code>, <code>major</code>, and <code>latest</code>.
+<code>docker/metadata-action</code> with <code>sha-&lt;short-sha&gt;</code> (the commit that triggered the build)
+and <code>latest</code>. There is no manual version-tag step — merging to <code>master</code> is the release.
 Steps 1 and 2 also push short-lived <code>backend:build-&lt;sha&gt;</code> / <code>web-frontend:build-&lt;sha&gt;</code>
 intermediates that the all-in-one build consumes. Every published image is CVE-scanned
-after the push. <code>publish-helm-chart.yml</code> publishes the chart on the same tag as
-<code>oci://ghcr.io/&lt;owner&gt;/&lt;repo&gt;/charts/saveroom:&lt;Chart.yaml version&gt;</code>.</p>
-<p>The GHCR packages are public, so the images and chart pull anonymously. A newly created
+after the push.</p>
+<p>The GHCR packages are public, so the images pull anonymously. A newly created
 package starts private: make it public once under its package settings (<strong>Danger Zone →
 Change visibility</strong>). That change cannot be undone.</p>
-<h2 id="cutting-a-release">Cutting a release<a class="headerlink" href="#cutting-a-release" title="Permanent link">&para;</a></h2>
+<h2 id="shipping-a-change">Shipping a change<a class="headerlink" href="#shipping-a-change" title="Permanent link">&para;</a></h2>
+<p>Every push to <code>master</code> builds and publishes fresh images automatically — there is no
+separate tagging/release step. To ship a change:</p>
 <ol>
-<li>On <code>develop</code>, bump the release version everywhere it is pinned:</li>
-<li>the <code>BASEROW_VERSION</code> defaults in <code>docker-compose.yml</code> and
-     <code>deploy/all-in-one/docker-compose.yml</code>;</li>
-<li><code>appVersion</code> in <code>deploy/helm/saveroom/Chart.yaml</code>, plus <code>version</code> if the chart
-     changed since its last publish;</li>
-<li>the <code>ghcr.io/carneirofc/baserow/*:&lt;version&gt;</code> image tags in <code>docs/installation/</code>,
-     <code>docs/plugins/</code> and <code>deploy/all-in-one/README.md</code>, and the version heading in
-     <code>docs/installation/supported.md</code>
-     (<code>grep -rn 'baserow/.*:&lt;old version&gt;' docs deploy README.md</code> finds them).</li>
-<li>Cut the changelog release: <code>just changelog release v1.2.3</code>.</li>
-<li>Commit (<code>chore(release): cut release v1.2.3</code>), push, and wait for CI to pass.</li>
-<li>Tag and push:</li>
-</ol>
-<div class="highlight"><pre><span></span><code>git<span class="w"> </span>tag<span class="w"> </span>-a<span class="w"> </span>v1.2.3<span class="w"> </span>-m<span class="w"> </span>v1.2.3
-git<span class="w"> </span>push<span class="w"> </span>origin<span class="w"> </span>v1.2.3
-</code></pre></div>
-<ol>
-<li>Once <code>build-publish-image.yml</code> and <code>publish-helm-chart.yml</code> succeed, create the GitHub
-   Release with the version's <code>changelog.md</code> section as notes:
-   <code>gh release create v1.2.3 --title v1.2.3 --notes-file &lt;notes&gt; --latest</code>.</li>
+<li>Merge/push to <code>master</code> (CI on <code>ci.yml</code> must pass first).</li>
+<li><code>build-publish-image.yml</code> picks up the push and publishes
+   <code>ghcr.io/&lt;owner&gt;/&lt;repo&gt;/{baserow,backend,web-frontend,caddy}:sha-&lt;short-sha&gt;</code> and
+   <code>:latest</code>.</li>
+<li>Pin deployments to a specific <code>sha-&lt;short-sha&gt;</code> tag for reproducibility, or track
+   <code>:latest</code> to always run the newest <code>master</code> build.</li>
+<li><code>publish-helm-chart.yml</code> still publishes the chart on <code>v*</code> tags
+   (<code>oci://ghcr.io/&lt;owner&gt;/&lt;repo&gt;/charts/saveroom:&lt;Chart.yaml version&gt;</code>) — cut one of
+   those only when the chart's templates/values themselves change, independent of image
+   releases.</li>
 </ol>
 <h2 id="reproducing-ci-locally">Reproducing CI locally<a class="headerlink" href="#reproducing-ci-locally" title="Permanent link">&para;</a></h2>
 <p>The GitHub jobs delegate to the same <code>just</code> recipes you run locally, so there is no

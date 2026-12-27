@@ -2781,7 +2781,7 @@ existing cluster and dump it. Write the dump to your host, outside both volumes:
 <div class="highlight"><pre><span></span><code>docker<span class="w"> </span>run<span class="w"> </span>-it<span class="w"> </span>--rm<span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>-v<span class="w"> </span>baserow_data:/baserow/data<span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>-v<span class="w"> </span><span class="s2">"</span><span class="nv">$PWD</span><span class="s2">"</span>:/baserow/host<span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>ghcr.io/carneirofc/baserow:OLD_TAG<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>ghcr.io/carneirofc/saveroom:OLD_TAG<span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>backend-cmd-with-db<span class="w"> </span>backup<span class="w"> </span>-f<span class="w"> </span>/baserow/host/pg15-backup.tar.gz
 </code></pre></div>
 <p>Check that <code>pg15-backup.tar.gz</code> exists in the current directory and is not
@@ -2797,7 +2797,7 @@ restores the dump into it:</p>
 <div class="highlight"><pre><span></span><code>docker<span class="w"> </span>run<span class="w"> </span>-it<span class="w"> </span>--rm<span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>-v<span class="w"> </span>baserow_data_pg18:/baserow/data<span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>-v<span class="w"> </span><span class="s2">"</span><span class="nv">$PWD</span><span class="s2">"</span>:/baserow/host<span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>ghcr.io/carneirofc/baserow:NEW_TAG<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>ghcr.io/carneirofc/saveroom:NEW_TAG<span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>backend-cmd-with-db<span class="w"> </span>restore<span class="w"> </span>-f<span class="w"> </span>/baserow/host/pg15-backup.tar.gz
 </code></pre></div>
 <h2 id="5-start-saveroom-on-the-new-volume">5. Start Saveroom on the new volume<a class="headerlink" href="#5-start-saveroom-on-the-new-volume" title="Permanent link">&para;</a></h2>
@@ -2806,7 +2806,7 @@ restores the dump into it:</p>
 <span class="w">  </span>--name<span class="w"> </span>baserow<span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>-v<span class="w"> </span>baserow_data_pg18:/baserow/data<span class="w"> </span><span class="se">\</span>
 <span class="w">  </span><span class="c1"># ... the rest of your usual arguments</span>
-<span class="w">  </span>ghcr.io/carneirofc/baserow:NEW_TAG
+<span class="w">  </span>ghcr.io/carneirofc/saveroom:NEW_TAG
 </code></pre></div>
 <p>Watch the startup logs (<code>docker logs -f baserow</code>). The PostgreSQL version guard
 should no longer fire, and migrations should run to completion.</p>
@@ -2821,7 +2821,7 @@ rm<span class="w"> </span>pg15-backup.tar.gz
 tag against it again:</p>
 <div class="highlight"><pre><span></span><code>docker<span class="w"> </span>run<span class="w"> </span>-d<span class="w"> </span>--name<span class="w"> </span>baserow<span class="w"> </span>-v<span class="w"> </span>baserow_data:/baserow/data<span class="w"> </span><span class="se">\</span>
 <span class="w">  </span><span class="c1"># ... the rest of your usual arguments</span>
-<span class="w">  </span>ghcr.io/carneirofc/baserow:OLD_TAG
+<span class="w">  </span>ghcr.io/carneirofc/saveroom:OLD_TAG
 </code></pre></div>
 <p>Then open an issue at https://github.com/carneirofc/baserow/issues with the
 container logs from the failed attempt.</p>

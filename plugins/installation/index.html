@@ -2852,7 +2852,7 @@ build your own image based off the Saveroom all-in-one image.</p>
    Saveroom image with your desired plugins installed.</li>
 <li>Next copy the contents shown into your <code>Dockerfile</code></li>
 </ol>
-<div class="highlight"><pre><span></span><code><span class="k">FROM</span><span class="w"> </span><span class="s">ghcr.io/carneirofc/baserow:0.6.0</span>
+<div class="highlight"><pre><span></span><code><span class="k">FROM</span><span class="w"> </span><span class="s">ghcr.io/carneirofc/saveroom:latest</span>
 
 <span class="c"># You can install a plugin found in a git repo:</span>
 <span class="k">RUN</span><span class="w"> </span>/baserow/plugins/install_plugin.sh<span class="w"> </span><span class="se">\</span>
@@ -2922,13 +2922,13 @@ using the Saveroom images to install plugins on startup.</p>
 <span class="w">  </span>-v<span class="w"> </span>baserow_data:/baserow/data<span class="w"> </span><span class="se">\ </span>
 <span class="w">  </span><span class="c1"># ...  All your normal launch args go here</span>
 <span class="w">  </span>-e<span class="w"> </span><span class="nv">BASEROW_PLUGIN_GIT_REPOS</span><span class="o">=</span>https://example.com/example/plugin1.git,https://example.com/example/plugin2.git
-<span class="w">  </span>ghcr.io/carneirofc/baserow:0.6.0
+<span class="w">  </span>ghcr.io/carneirofc/saveroom:latest
 </code></pre></div>
 <p>These variables will only trigger and installation when found on startup of the
 container. To uninstall a plugin you must still manually follow the instructions below.</p>
 <h3 id="caveats-when-installing-into-an-existing-container">Caveats when installing into an existing container<a class="headerlink" href="#caveats-when-installing-into-an-existing-container" title="Permanent link">&para;</a></h3>
 <p>If you ever delete the container you've installed plugins into at runtime and re-create
-it, the new container is created from the <code>ghcr.io/carneirofc/baserow:0.6.0</code> image which does not
+it, the new container is created from the <code>ghcr.io/carneirofc/saveroom:latest</code> image which does not
 have any plugins installed.</p>
 <p>However, when a plugin is installed at runtime or build time it is stored in the
 <code>/baserow/data/plugins</code> container folder which should be mounted inside a docker volume.
@@ -2939,15 +2939,15 @@ you remove and re-create the containers. The only effect is on initial container
 you might see the plugins re-installing themselves if you re-created the container from
 scratch.</p>
 <h3 id="installing-into-standalone-saveroom-service-images">Installing into standalone Saveroom service images<a class="headerlink" href="#installing-into-standalone-saveroom-service-images" title="Permanent link">&para;</a></h3>
-<p>Saveroom also provides <code>ghcr.io/carneirofc/baserow/backend:0.6.0</code> and <code>ghcr.io/carneirofc/baserow/web-frontend:0.6.0</code> images
+<p>Saveroom also provides <code>ghcr.io/carneirofc/saveroom/backend:latest</code> and <code>ghcr.io/carneirofc/saveroom/web-frontend:latest</code> images
 which only run the respective backend/celery/web-frontend services. These images are
 used for more advanced self-hosted deployments like a multi-service docker-compose, k8s
 etc.</p>
 <p>These images also offer the <code>install-plugin</code>/<code>uninstall-plugin</code>/<code>list-plugins</code> CLI when
 used with docker run and a specified command and the plugin env vars shown above, for
 example:</p>
-<div class="highlight"><pre><span></span><code>docker run --rm ghcr.io/carneirofc/baserow/backend:0.6.0 install-plugin ... 
-docker run -e BASEROW_PLUGIN_GIT_REPOS=https://example.com/example/plugin1.git,https://example.com/example/plugin2.git --rm ghcr.io/carneirofc/baserow/backend:0.6.0
+<div class="highlight"><pre><span></span><code>docker run --rm ghcr.io/carneirofc/saveroom/backend:latest install-plugin ... 
+docker run -e BASEROW_PLUGIN_GIT_REPOS=https://example.com/example/plugin1.git,https://example.com/example/plugin2.git --rm ghcr.io/carneirofc/saveroom/backend:latest
 </code></pre></div>
 <p>You can use these scripts exactly as you would in the sections above to install a plugin
 in a Dockerfile or at runtime. The scripts will automatically detect if they are running
@@ -2965,7 +2965,7 @@ associated data permanently.</p>
    <a href="../../installation/install-with-docker/">Docker install guide backup section</a>
    for more details on how to do this.</li>
 <li>Stop your Saveroom server first - <code>docker stop baserow</code></li>
-<li><code>docker run --rm -v baserow_data:/baserow/data ghcr.io/carneirofc/baserow:0.6.0 uninstall-plugin plugin_name</code></li>
+<li><code>docker run --rm -v baserow_data:/baserow/data ghcr.io/carneirofc/saveroom:latest uninstall-plugin plugin_name</code></li>
 <li>Now the plugin has uninstalled itself and all associated data has been removed.</li>
 <li>Edit your custom <code>Dockerfile</code> and remove the plugin.</li>
 <li>Rebuild your image - <code>docker build -t my-customized-baserow:0.6.0 .</code></li>
@@ -3005,7 +3005,7 @@ associated data permanently.</p>
    restart as the environment variable will still contain the old plugin. To do this you
    must:<ol>
 <li><code>docker stop baserow</code></li>
-<li><code>docker run --rm -v baserow_data:/baserow/data ghcr.io/carneirofc/baserow:0.6.0 uninstall-plugin plugin_name</code></li>
+<li><code>docker run --rm -v baserow_data:/baserow/data ghcr.io/carneirofc/saveroom:latest uninstall-plugin plugin_name</code></li>
 <li>Now the plugin has uninstalled itself and all associated data has been removed.</li>
 <li>Finally, recreate your Saveroom container by using the same <code>docker run</code> command
    you launched it with, just make sure the plugin you uninstalled has been removed
@@ -3019,7 +3019,7 @@ check what plugins are currently installed.</p>
 <div class="highlight"><pre><span></span><code>docker<span class="w"> </span>run<span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>--rm<span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>-v<span class="w"> </span>baserow_data:/baserow/data<span class="w"> </span><span class="se">\ </span>
-<span class="w">  </span>ghcr.io/carneirofc/baserow:0.6.0<span class="w"> </span>list-plugins<span class="w"> </span>
+<span class="w">  </span>ghcr.io/carneirofc/saveroom:latest<span class="w"> </span>list-plugins<span class="w"> </span>
 
 <span class="c1"># or on a running container</span>
 

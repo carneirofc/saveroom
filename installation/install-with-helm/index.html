@@ -2999,7 +2999,7 @@ SCC, and on Amazon EKS.</p>
 IRSA, S3 media) see <a href="../install-on-eks/">Installing on Amazon EKS</a>.</p>
 <ul>
 <li>Chart source: <a href="../../deploy/helm/saveroom"><code>deploy/helm/saveroom</code></a></li>
-<li>Published as: <code>oci://ghcr.io/carneirofc/baserow/charts/saveroom</code></li>
+<li>Published as: <code>oci://ghcr.io/carneirofc/saveroom/charts/saveroom</code></li>
 </ul>
 <h2 id="prerequisites">Prerequisites<a class="headerlink" href="#prerequisites" title="Permanent link">&para;</a></h2>
 <ul>
@@ -3009,7 +3009,7 @@ IRSA, S3 media) see <a href="../install-on-eks/">Installing on Amazon EKS</a>.</
   The bundled subcharts are fine for evaluation but are not a database strategy.</li>
 </ul>
 <h2 id="install">Install<a class="headerlink" href="#install" title="Permanent link">&para;</a></h2>
-<div class="highlight"><pre><span></span><code>helm<span class="w"> </span>install<span class="w"> </span>baserow<span class="w"> </span>oci://ghcr.io/carneirofc/baserow/charts/saveroom<span class="w"> </span><span class="se">\</span>
+<div class="highlight"><pre><span></span><code>helm<span class="w"> </span>install<span class="w"> </span>baserow<span class="w"> </span>oci://ghcr.io/carneirofc/saveroom/charts/saveroom<span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>--namespace<span class="w"> </span>baserow<span class="w"> </span>--create-namespace<span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>--set<span class="w"> </span><span class="nv">publicURL</span><span class="o">=</span>https://baserow.example.com<span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>--set<span class="w"> </span>ingress.enabled<span class="o">=</span><span class="nb">true</span><span class="w"> </span><span class="se">\</span>
@@ -3249,8 +3249,8 @@ fail the render with an explanatory message for combinations a schema cannot exp
 silently leaving them on the old values.</p>
 <h2 id="upgrading">Upgrading<a class="headerlink" href="#upgrading" title="Permanent link">&para;</a></h2>
 <div class="highlight"><pre><span></span><code>helm<span class="w"> </span>repo<span class="w"> </span>update<span class="w">                    </span><span class="c1"># or re-pull the OCI chart</span>
-helm<span class="w"> </span>diff<span class="w"> </span>upgrade<span class="w"> </span>baserow<span class="w"> </span>oci://ghcr.io/carneirofc/baserow/charts/saveroom<span class="w"> </span>-f<span class="w"> </span>my-values.yaml
-helm<span class="w"> </span>upgrade<span class="w"> </span>baserow<span class="w"> </span>oci://ghcr.io/carneirofc/baserow/charts/saveroom<span class="w"> </span>-f<span class="w"> </span>my-values.yaml
+helm<span class="w"> </span>diff<span class="w"> </span>upgrade<span class="w"> </span>baserow<span class="w"> </span>oci://ghcr.io/carneirofc/saveroom/charts/saveroom<span class="w"> </span>-f<span class="w"> </span>my-values.yaml
+helm<span class="w"> </span>upgrade<span class="w"> </span>baserow<span class="w"> </span>oci://ghcr.io/carneirofc/saveroom/charts/saveroom<span class="w"> </span>-f<span class="w"> </span>my-values.yaml
 </code></pre></div>
 <p><code>migrateOnStartup: true</code> (the default) runs Django migrations from the backend pod on
 boot. With more than one backend replica the migration races between pods; for a

@@ -3224,7 +3224,7 @@ You will only be able to connect to Saveroom from the machine running the server
 <span class="w">  </span>-p<span class="w"> </span><span class="m">80</span>:80<span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>-p<span class="w"> </span><span class="m">443</span>:443<span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>--restart<span class="w"> </span>unless-stopped<span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>ghcr.io/carneirofc/baserow:0.6.0
+<span class="w">  </span>ghcr.io/carneirofc/saveroom:latest
 </code></pre></div>
 <ul>
 <li>Change <code>BASEROW_PUBLIC_URL</code> to <code>https://YOUR_DOMAIN</code> or <code>http://YOUR_IP</code> to enable
@@ -3247,14 +3247,14 @@ Please see https://github.com/chaifeng/ufw-docker for more information and how t
 setup ufw to work securely with docker.</p>
 </blockquote>
 <h2 id="image-feature-overview">Image Feature Overview<a class="headerlink" href="#image-feature-overview" title="Permanent link">&para;</a></h2>
-<p>The <code>ghcr.io/carneirofc/baserow:0.6.0</code> image by default runs all of Saveroom's various services in
+<p>The <code>ghcr.io/carneirofc/saveroom:latest</code> image by default runs all of Saveroom's various services in
 a single container for maximum ease of use.</p>
 <blockquote>
 <p>This image is designed for simple single server deployments or simple container
 deployment services such as Google Cloud Run.</p>
 <p>If you are instead looking for images which are better suited for horizontal
 scaling (e.g. when using <a href="../install-with-helm/">Kubernetes</a>) then please instead use our
-<a href="../install-with-docker-compose/">ghcr.io/carneirofc/baserow/backend and ghcr.io/carneirofc/baserow/web-frontend</a> images
+<a href="../install-with-docker-compose/">ghcr.io/carneirofc/saveroom/backend and ghcr.io/carneirofc/saveroom/web-frontend</a> images
 instead which deploy each Saveroom service in its own container independently.</p>
 </blockquote>
 <p>A quick summary of its features are:</p>
@@ -3296,7 +3296,7 @@ docker<span class="w"> </span>run<span class="w"> </span><span class="se">\</spa
 <span class="w">  </span>-d<span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>--name<span class="w"> </span>baserow_version_REPLACE_WITH_NEW_VERSION<span class="w"> </span><span class="se">\</span>
 <span class="w">  </span><span class="c1"># YOUR STANDARD ARGS HERE</span>
-<span class="w">  </span>ghcr.io/carneirofc/baserow:0.6.0
+<span class="w">  </span>ghcr.io/carneirofc/saveroom:latest
 </code></pre></div>
 <ol>
 <li>Saveroom will automatically upgrade itself on startup, follow the logs to monitor it:</li>
@@ -3349,7 +3349,7 @@ for all supported values for BASEROW_CADDY_ADDRESSES.</p>
 <span class="w">  </span>-p<span class="w"> </span><span class="m">80</span>:80<span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>-p<span class="w"> </span><span class="m">443</span>:443<span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>--restart<span class="w"> </span>unless-stopped<span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>ghcr.io/carneirofc/baserow:0.6.0
+<span class="w">  </span>ghcr.io/carneirofc/saveroom:latest
 </code></pre></div>
 <h3 id="behind-a-reverse-proxy-already-handling-ssl">Behind a reverse proxy already handling ssl<a class="headerlink" href="#behind-a-reverse-proxy-already-handling-ssl" title="Permanent link">&para;</a></h3>
 <div class="highlight"><pre><span></span><code>docker<span class="w"> </span>run<span class="w"> </span><span class="se">\</span>
@@ -3359,7 +3359,7 @@ for all supported values for BASEROW_CADDY_ADDRESSES.</p>
 <span class="w">  </span>-v<span class="w"> </span>baserow_data:/baserow/data<span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>-p<span class="w"> </span><span class="m">80</span>:80<span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>--restart<span class="w"> </span>unless-stopped<span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>ghcr.io/carneirofc/baserow:0.6.0
+<span class="w">  </span>ghcr.io/carneirofc/saveroom:latest
 </code></pre></div>
 <h3 id="on-a-nonstandard-http-port">On a nonstandard HTTP port<a class="headerlink" href="#on-a-nonstandard-http-port" title="Permanent link">&para;</a></h3>
 <div class="highlight"><pre><span></span><code>docker<span class="w"> </span>run<span class="w"> </span><span class="se">\</span>
@@ -3369,7 +3369,7 @@ for all supported values for BASEROW_CADDY_ADDRESSES.</p>
 <span class="w">  </span>-v<span class="w"> </span>baserow_data:/baserow/data<span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>-p<span class="w"> </span><span class="m">3001</span>:80<span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>--restart<span class="w"> </span>unless-stopped<span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>ghcr.io/carneirofc/baserow:0.6.0
+<span class="w">  </span>ghcr.io/carneirofc/saveroom:latest
 </code></pre></div>
 <h3 id="with-an-external-postgressql-server">With an external PostgresSQL server<a class="headerlink" href="#with-an-external-postgressql-server" title="Permanent link">&para;</a></h3>
 <div class="highlight"><pre><span></span><code>docker<span class="w"> </span>run<span class="w"> </span><span class="se">\</span>
@@ -3385,7 +3385,7 @@ for all supported values for BASEROW_CADDY_ADDRESSES.</p>
 <span class="w">  </span>-p<span class="w"> </span><span class="m">80</span>:80<span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>-p<span class="w"> </span><span class="m">443</span>:443<span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>--restart<span class="w"> </span>unless-stopped<span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>ghcr.io/carneirofc/baserow:0.6.0
+<span class="w">  </span>ghcr.io/carneirofc/saveroom:latest
 </code></pre></div>
 <h3 id="with-an-external-redis-server">With an external Redis server<a class="headerlink" href="#with-an-external-redis-server" title="Permanent link">&para;</a></h3>
 <div class="highlight"><pre><span></span><code>docker<span class="w"> </span>run<span class="w"> </span><span class="se">\</span>
@@ -3403,7 +3403,7 @@ for all supported values for BASEROW_CADDY_ADDRESSES.</p>
 <span class="w">  </span>-p<span class="w"> </span><span class="m">80</span>:80<span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>-p<span class="w"> </span><span class="m">443</span>:443<span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>--restart<span class="w"> </span>unless-stopped<span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>ghcr.io/carneirofc/baserow:0.6.0
+<span class="w">  </span>ghcr.io/carneirofc/saveroom:latest
 </code></pre></div>
 <h3 id="with-an-external-email-server">With an external email server<a class="headerlink" href="#with-an-external-email-server" title="Permanent link">&para;</a></h3>
 <div class="highlight"><pre><span></span><code>docker<span class="w"> </span>run<span class="w"> </span><span class="se">\</span>
@@ -3420,7 +3420,7 @@ for all supported values for BASEROW_CADDY_ADDRESSES.</p>
 <span class="w">  </span>-p<span class="w"> </span><span class="m">80</span>:80<span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>-p<span class="w"> </span><span class="m">443</span>:443<span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>--restart<span class="w"> </span>unless-stopped<span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>ghcr.io/carneirofc/baserow:0.6.0
+<span class="w">  </span>ghcr.io/carneirofc/saveroom:latest
 </code></pre></div>
 <h3 id="with-a-postgresql-server-running-on-the-same-host-as-the-saveroom-docker-container">With a Postgresql server running on the same host as the Saveroom docker container<a class="headerlink" href="#with-a-postgresql-server-running-on-the-same-host-as-the-saveroom-docker-container" title="Permanent link">&para;</a></h3>
 <p>This is assuming you are using the postgresql server bundled by ubuntu. If not then you
@@ -3455,7 +3455,7 @@ will have to find the correct locations for the config files for your OS.</p>
 <span class="w">  </span>-v<span class="w"> </span>baserow_data:/baserow/data<span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>-p<span class="w"> </span><span class="m">80</span>:80<span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>-p<span class="w"> </span><span class="m">443</span>:443<span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>ghcr.io/carneirofc/baserow:0.6.0
+<span class="w">  </span>ghcr.io/carneirofc/saveroom:latest
 </code></pre></div>
 <h3 id="supply-secrets-using-files">Supply secrets using files<a class="headerlink" href="#supply-secrets-using-files" title="Permanent link">&para;</a></h3>
 <p>The <code>DATABASE_PASSWORD</code>, <code>SECRET_KEY</code> and <code>REDIS_PASSWORD</code> environment variables can
@@ -3478,7 +3478,7 @@ docker<span class="w"> </span>run<span class="w"> </span><span class="se">\</spa
 <span class="w">  </span>-v<span class="w"> </span>baserow_data:/baserow/data<span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>-p<span class="w"> </span><span class="m">80</span>:80<span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>-p<span class="w"> </span><span class="m">443</span>:443<span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>ghcr.io/carneirofc/baserow:0.6.0
+<span class="w">  </span>ghcr.io/carneirofc/saveroom:latest
 </code></pre></div>
 <h3 id="start-just-the-embedded-database">Start just the embedded database<a class="headerlink" href="#start-just-the-embedded-database" title="Permanent link">&para;</a></h3>
 <p>If you want to directly access the embedded Postgresql database then you can run:</p>
@@ -3487,7 +3487,7 @@ docker<span class="w"> </span>run<span class="w"> </span><span class="se">\</spa
 <span class="w">  </span>--name<span class="w"> </span>baserow<span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>-p<span class="w"> </span><span class="m">5432</span>:5432<span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>-v<span class="w"> </span>baserow_data:/baserow/data<span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>ghcr.io/carneirofc/baserow:0.6.0<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>ghcr.io/carneirofc/saveroom:latest<span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>start-only-db
 <span class="c1"># Now get the password from</span>
 docker<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>-it<span class="w"> </span>baserow<span class="w"> </span>cat<span class="w"> </span>/baserow/data/.pgpass
@@ -3512,16 +3512,16 @@ starting Saveroom normally you can do so with the <code>backend-cmd-with-db</cod
 <span class="w">  </span>--rm<span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>--name<span class="w"> </span>baserow<span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>-v<span class="w"> </span>baserow_data:/baserow/data<span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>ghcr.io/carneirofc/baserow:0.6.0<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>ghcr.io/carneirofc/saveroom:latest<span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>backend-cmd-with-db<span class="w"> </span>manage<span class="w"> </span>dbshell
 </code></pre></div>
 <h2 id="stateless-deployment-for-horizontal-scaling">Stateless Deployment for Horizontal Scaling<a class="headerlink" href="#stateless-deployment-for-horizontal-scaling" title="Permanent link">&para;</a></h2>
 <p>This image can also be configured to deploy Saveroom in a horizontally scalable way.
-We recommend you first consider using our <code>ghcr.io/carneirofc/baserow/backend</code> and <code>ghcr.io/carneirofc/baserow/web-frontend</code>
+We recommend you first consider using our <code>ghcr.io/carneirofc/saveroom/backend</code> and <code>ghcr.io/carneirofc/saveroom/web-frontend</code>
 single service per container images
 on <a href="../install-with-helm/">Kubernetes</a>.
 However, if you just want to easily horizontally scale Saveroom on something like
-AWS ECS or Google Cloud Run then the <code>ghcr.io/carneirofc/baserow</code> can be used.</p>
+AWS ECS or Google Cloud Run then the <code>ghcr.io/carneirofc/saveroom</code> can be used.</p>
 <h3 id="prerequisites">Prerequisites<a class="headerlink" href="#prerequisites" title="Permanent link">&para;</a></h3>
 <p>To deploy this image in a horizontally scalable way you need to ensure all state is
 stored externally and not inside containers or volumes. To do this you will need a:</p>
@@ -3625,19 +3625,19 @@ running Saveroom instance or any other process which is making changes to the da
 <p>Saveroom stores all of its own data in Postgres. To backup just this database you can run
 the command below.</p>
 <div class="highlight"><pre><span></span><code><span class="c1"># First read the help message for this command</span>
-docker<span class="w"> </span>run<span class="w"> </span>-it<span class="w"> </span>--rm<span class="w"> </span>-v<span class="w"> </span>baserow_data:/baserow/data<span class="w"> </span>ghcr.io/carneirofc/baserow:0.6.0<span class="w"> </span><span class="se">\</span>
+docker<span class="w"> </span>run<span class="w"> </span>-it<span class="w"> </span>--rm<span class="w"> </span>-v<span class="w"> </span>baserow_data:/baserow/data<span class="w"> </span>ghcr.io/carneirofc/saveroom:latest<span class="w"> </span><span class="se">\</span>
 <span class="w">   </span>backend-cmd-with-db<span class="w"> </span>backup<span class="w"> </span>--help
 
 <span class="c1"># Stop Saveroom instance</span>
 docker<span class="w"> </span>stop<span class="w"> </span>baserow
 
 <span class="c1"># The command below backs up Saveroom to the backups folder in the baserow_data volume:</span>
-docker<span class="w"> </span>run<span class="w"> </span>-it<span class="w"> </span>--rm<span class="w"> </span>-v<span class="w"> </span>baserow_data:/baserow/data<span class="w"> </span>ghcr.io/carneirofc/baserow:0.6.0<span class="w"> </span><span class="se">\</span>
+docker<span class="w"> </span>run<span class="w"> </span>-it<span class="w"> </span>--rm<span class="w"> </span>-v<span class="w"> </span>baserow_data:/baserow/data<span class="w"> </span>ghcr.io/carneirofc/saveroom:latest<span class="w"> </span><span class="se">\</span>
 <span class="w">   </span>backend-cmd-with-db<span class="w"> </span>backup<span class="w"> </span>-f<span class="w"> </span>/baserow/data/backups/backup.tar.gz
 
 <span class="c1"># Or backup to a file on your host instead run something like:</span>
 docker<span class="w"> </span>run<span class="w"> </span>-it<span class="w"> </span>--rm<span class="w"> </span>-v<span class="w"> </span>baserow_data:/baserow/data<span class="w"> </span>-v<span class="w"> </span><span class="nv">$PWD</span>:/baserow/host<span class="w"> </span><span class="se">\</span>
-<span class="w">   </span>ghcr.io/carneirofc/baserow:0.6.0<span class="w"> </span>backend-cmd-with-db<span class="w"> </span>backup<span class="w"> </span>-f<span class="w"> </span>/baserow/host/backup.tar.gz
+<span class="w">   </span>ghcr.io/carneirofc/saveroom:latest<span class="w"> </span>backend-cmd-with-db<span class="w"> </span>backup<span class="w"> </span>-f<span class="w"> </span>/baserow/host/backup.tar.gz
 </code></pre></div>
 <h3 id="restore-only-saverooms-postgres-database">Restore only Saveroom's Postgres Database<a class="headerlink" href="#restore-only-saverooms-postgres-database" title="Permanent link">&para;</a></h3>
 <p>When restoring Saveroom you must ensure you are restoring into a brand new Saveroom data
@@ -3649,13 +3649,13 @@ docker<span class="w"> </span>stop<span class="w"> </span>baserow
 docker<span class="w"> </span>run<span class="w"> </span>-it<span class="w"> </span>--rm<span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>-v<span class="w"> </span>old_baserow_data_volume_containing_the_backup_tar_gz:/baserow/old_data<span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>-v<span class="w"> </span>new_baserow_data_volume_to_restore_into:/baserow/data<span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>ghcr.io/carneirofc/baserow:0.6.0<span class="w"> </span>backend-cmd-with-db<span class="w"> </span>restore<span class="w"> </span>-f<span class="w"> </span>/baserow/old_data/backup.tar.gz
+<span class="w">  </span>ghcr.io/carneirofc/saveroom:latest<span class="w"> </span>backend-cmd-with-db<span class="w"> </span>restore<span class="w"> </span>-f<span class="w"> </span>/baserow/old_data/backup.tar.gz
 
 <span class="c1"># Or to restore from a file on your host instead run something like:</span>
 docker<span class="w"> </span>run<span class="w"> </span>-it<span class="w"> </span>--rm<span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>-v<span class="w"> </span>baserow_data:/baserow/data<span class="w"> </span>-v<span class="w"> </span><span class="se">\</span>
 <span class="w">  </span><span class="k">$(</span><span class="nb">pwd</span><span class="k">)</span>:/baserow/host<span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>ghcr.io/carneirofc/baserow:0.6.0<span class="w"> </span>backend-cmd-with-db<span class="w"> </span>restore<span class="w"> </span>-f<span class="w"> </span>/baserow/host/backup.tar.gz
+<span class="w">  </span>ghcr.io/carneirofc/saveroom:latest<span class="w"> </span>backend-cmd-with-db<span class="w"> </span>restore<span class="w"> </span>-f<span class="w"> </span>/baserow/host/backup.tar.gz
 </code></pre></div>
 <h2 id="running-healthchecks-on-saveroom">Running healthchecks on Saveroom<a class="headerlink" href="#running-healthchecks-on-saveroom" title="Permanent link">&para;</a></h2>
 <p>The Dockerfile already defines a HEALTHCHECK command which will be used by software that
@@ -3693,12 +3693,12 @@ docker<span class="w"> </span>run<span class="w"> </span><span class="se">\</spa
 <span class="w">  </span>-p<span class="w"> </span><span class="m">80</span>:80<span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>-p<span class="w"> </span><span class="m">443</span>:443<span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>--restart<span class="w"> </span>unless-stopped<span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>ghcr.io/carneirofc/baserow:0.6.0
+<span class="w">  </span>ghcr.io/carneirofc/saveroom:latest
 </code></pre></div>
 <p>Or you can just store it directly in the volume at <code>baserow_data/env</code> meaning it will be
 loaded whenever you mount in this data volume.</p>
 <h3 id="building-your-own-image-from-saveroom">Building your own image from Saveroom<a class="headerlink" href="#building-your-own-image-from-saveroom" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><span class="k">FROM</span><span class="w"> </span><span class="s">ghcr.io/carneirofc/baserow:0.6.0</span>
+<div class="highlight"><pre><span></span><code><span class="k">FROM</span><span class="w"> </span><span class="s">ghcr.io/carneirofc/saveroom:latest</span>
 
 <span class="c"># Any .sh files found in /baserow/supervisor/env/ will be sourced and loaded at startup</span>
 <span class="c"># useful for storing your own environment variable overrides.</span>
