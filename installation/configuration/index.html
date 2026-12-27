@@ -3754,7 +3754,7 @@ doing.</p>
 <tbody>
 <tr>
 <td>BASEROW_ENABLE_SECURE_PROXY_SSL_HEADER</td>
-<td>Set to any non-empty value to ensure Saveroom generates https:// next links provided by paginated API endpoints. Saveroom will still work correctly if not enabled, this is purely for giving the correct https url for clients of the API. If you have setup Saveroom to use Caddy's auto HTTPS or you have put Saveroom behind<br>a reverse proxy which:<br><em> Handles HTTPS<br></em> Strips the X-Forwarded-Proto header from all incoming requests.<br>* Sets the X-Forwarded-Proto header and sends it to Saveroom.<br>Then you can safely set BASEROW_ENABLE_SECURE_PROXY_SSL_HEADER=yes to ensure Saveroom<br>generates https links for pagination correctly.<br></td>
+<td>Set to any non-empty value to ensure Saveroom generates https:// next links provided by paginated API endpoints. Saveroom will still work correctly if not enabled, this is purely for giving the correct https url for clients of the API. If you have setup Saveroom to use Caddy's auto HTTPS or you have put Saveroom behind<br>a reverse proxy which:<br>* Handles HTTPS<br>* Strips the X-Forwarded-Proto header from all incoming requests.<br>* Sets the X-Forwarded-Proto header and sends it to Saveroom.<br>Then you can safely set BASEROW_ENABLE_SECURE_PROXY_SSL_HEADER=yes to ensure Saveroom<br>generates https links for pagination correctly.<br></td>
 <td></td>
 </tr>
 <tr>
