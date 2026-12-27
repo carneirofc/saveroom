@@ -1,0 +1,9 @@
+{
+    "type": "refactor",
+    "message": "Upgraded backend and frontend dependencies, including Django 5.2.20, Pillow 13 and Django REST framework 3.18, to fix known high and critical vulnerabilities. API error responses keep their current format.",
+    "issue_origin": "github",
+    "issue_number": null,
+    "domain": "core",
+    "bullet_points": [],
+    "created_at": "2026-12-27"
+}
