@@ -15,12 +15,11 @@ dynamic = ["version"]
 classifiers = []
 
 dependencies = [
-    "django==5.2.17",
+    "django==5.2.20",
     "django-cors-headers==4.9.0",
-    # Held: 3.18 returns list-field validation errors as index-keyed dicts
-    # instead of lists, changing the API error shape the frontend relies on.
-    # Blocks Django 6.1 too; see #23.
-    "djangorestframework==3.17.2",
+    # LIST_SERIALIZER_ERRORS_AS_DICT=False (settings/base.py) keeps the list-based
+    # error shape the frontend relies on; DRF 3.20 removes that setting. See #23.
+    "djangorestframework==3.18.3",
     "djangorestframework-simplejwt==5.5.1",
     "psycopg2-binary==2.9.13",
     "Faker==40.40.0",
@@ -31,7 +30,7 @@ dependencies = [
     "websockets==17.2",
     "requests==2.34.2",
     "itsdangerous==2.2.0",
-    "Pillow==12.3.0",
+    "Pillow==13.0.0",
     "drf-spectacular==0.30.0",
     "asgiref==3.12.1",
     "channels[daphne]==4.3.2",
@@ -84,7 +83,7 @@ dependencies = [
     "opentelemetry-sdk==1.45.0",
     "opentelemetry-semantic-conventions==0.66b0",
     "opentelemetry-util-http==0.66b0",
-    "Brotli==1.2.0",
+    "Brotli==1.2.1",
     "loguru==0.7.3",
     "django-cachalot==2.9.1",
     "celery-singleton==0.3.1",
