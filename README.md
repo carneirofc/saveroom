@@ -21,15 +21,18 @@ CC BY-SA 4.0) and free for commercial and private use.
 * Uses popular frameworks and tools like [Django](https://www.djangoproject.com/),
   [Vue.js](https://vuejs.org/) and [PostgreSQL](https://www.postgresql.org/).
 
-![Database screenshot](docs/assets/screenshot.png "Database screenshot")
+The pictures below show Saveroom itself. The tool library, its members and all of the data
+in them are invented.
 
-![Form screenshot](docs/assets/screenshot_form.png "Form view screenshot")
+![Grid view of a Tools table with category, status, star rating, tags, value and service date columns](docs/assets/screenshot.webp "Database grid view")
 
-![Application builder](docs/assets/screenshot_application_builder.png "Application builder screenshot")
+![Form editor for a "Borrow a tool" form with name, email, tool and pick-up date questions](docs/assets/screenshot_form.webp "Form view")
 
-![Automations](docs/assets/screenshot_automations.png "Automations screenshot")
+![Application builder editing a member portal page with a menu, a heading and a table of tools](docs/assets/screenshot_application_builder.webp "Application builder")
 
-![Dashboard](docs/assets/screenshot_dashboard.png "Dashboard screenshot")
+![Automation that starts on a new loan request and branches to two emails, one followed by a new loan row](docs/assets/screenshot_automations.webp "Automations")
+
+![Dashboard with summary cards for total tools, tools on loan, tools in repair and replacement value](docs/assets/screenshot_dashboard.webp "Dashboard")
 
 ## What this fork removes
 
