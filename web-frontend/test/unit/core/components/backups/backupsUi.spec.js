@@ -591,7 +591,9 @@ describe('backups and datalake export UI', () => {
     })
 
     wrapper.vm.hide()
-    await flushPromises()
+    await vi.waitFor(() =>
+      expect(wrapper.findComponent(BackupsTab).exists()).toBe(false)
+    )
     wrapper.vm.show()
     await flushPromises()
 
